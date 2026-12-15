@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+site/data/*.tmp
+
+src/*.csv
+
+docs/
+.playwright-mcp/
+.env.*
+*.bundle
+_release/

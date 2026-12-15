@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="EconDelta — independent research on growth, distribution, living costs and public finance."><title>EconDelta | Economic structures and distribution</title><link rel="stylesheet" href="./style.css"><script src="./research.js" defer></script><script src="./app.js" defer></script></head>
+<body>
+<header>
+  <a class="brand" href="./" aria-label="EconDelta home">Econ<span>Delta</span></a>
+  <nav id="workspaceNav" aria-label="Workspaces"><button data-view="system">Economic system</button><button data-view="overview">Production and labor</button><button data-view="corporate">Corporate economics</button><button data-view="wealth">Income and wealth</button><button data-view="costs">Cost of living</button><button data-view="fiscal">Public finance</button><button data-view="policy-lab">Policy laboratory</button><button data-view="method">Research methodology and sources</button></nav>
+  <aside><strong id="status">Loading</strong><small id="vintage"></small></aside>
+</header>
+<main>
+<section id="system" aria-labelledby="systemTitle">
+  <div class="eyebrow">United States / Integrated view</div>
+  <h1 id="systemTitle">Who benefits from economic growth?</h1>
+  <p>Compare production, pay, wealth and public finances across different periods. Each column shows the latest available period and its year-over-year change. These observations cannot establish causation. Select a measure to inspect its history.</p>
+  <p id="systemSummary" class="tag" role="status"></p>
+  <div id="outcomes"></div>
+  <div id="systemFlow" class="system-flow"></div>
+  <div class="analysis system-charts">
+    <div><h2>Employee compensation and profits</h2><p>Percent of nominal GDP, same quarter</p><div id="incomeChart" class="chart"></div><div id="incomeLegend" class="legend"></div></div>
+    <div><h2>Federal receipts and obligations</h2><p>Percent of nominal GDP, same quarter. Expenditures above receipts is the current deficit.</p><div id="federalChart" class="chart"></div><div id="federalLegend" class="legend"></div></div>
+  </div>
+ 
+  <article class="panel table-wrap coverage">
+    <h2>Data coverage</h2>
+    <p>Series by topic and days since the end of each observation period. "Behind usual schedule" compares that age with the series' normal publication lag.</p>
+    <table><thead><tr><th>Series</th><th>Stage</th><th>Publisher</th><th>Frequency</th><th>Latest period</th><th>Days since period end</th><th>Status</th></tr></thead><tbody id="coverage"></tbody></table>
+  </article>
+</section>
+<section id="corporate" hidden></section><section id="wealth" hidden></section><section id="costs" hidden></section><section id="overview"><div class="eyebrow">United States / Nonfarm business</div><h1>Production and labor</h1></section>
+<div id="error" role="alert" hidden></div>
+<div class="reference-bar">
+  <div class="period-controls">
+    <label>Show data for <select id="reference"><option value="latest">Latest releases</option></select></label>
+    <label class="comparison-control">Compare with <select id="comparison"><option value="">No comparison</option><option value="latest">Latest releases</option></select></label>
+    <label class="comparison-control">Chart history <select id="period"><option value="5">5 quarters</option><option value="20" selected>5 years</option><option value="40">10 years</option><option value="999">All available</option></select></label>
+    <button id="compareYear" class="quiet-button comparison-control" type="button">Compare year over year</button>
+  </div>
+  <span id="referenceNote" class="tag" role="status"></span>
+</div>
+<div id="analysis" class="analysis">
+  <section id="metrics" aria-label="Economic indicators"></section>
+  <section id="production">
+    <h2>Production trends</h2>
+    <p>Index rebased to 100 at the first visible quarter</p>
+    <div id="productionChart" class="chart"></div><div id="productionLegend" class="legend"></div>
+  </section>
+</div>
+<section id="fiscal">
+  <div class="eyebrow">United States / BEA national accounts</div><h1>Public finance</h1>
+  <div class="analysis">
+    <div><div id="fiscalComparison"></div><div id="dependency"></div></div>
+    <div><h2>Receipts by category</h2><p>Billions of dollars at seasonally adjusted annual rates</p>
+    <div id="fiscalChart" class="chart"></div><div id="fiscalLegend" class="legend"></div></div>
+  </div>
+  <p>Personal taxes include capital income. This ratio measures revenue concentration. <a href="https://fred.stlouisfed.org/release/tables?eid=5272&rid=53">BEA table 3.2</a></p>
+<div id="spending"></div></section>
+<section id="detail" aria-label="Indicator detail">
+  <div><div class="eyebrow">Selected indicator</div><h2 id="detailTitle"></h2><p id="formula"></p><div id="components"></div></div>
+  <div id="sharePanel"><h2>Labor share</h2><p>Index, 2017 = 100</p><div id="shareChart" class="chart"></div><div id="shareLegend" class="legend"></div></div>
+</section>
+<dialog id="records" aria-labelledby="recordTitle">
+  <form method="dialog"><button>Close</button></form><div class="eyebrow">Source observations</div>
+  <h2 id="recordTitle"></h2><p id="recordMeta"></p><div id="recordLinks"></div>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Value</th></tr></thead><tbody id="recordRows"></tbody></table></div>
+</dialog>
+<section class="section" id="method"><div class="section-head"><div><span class="eyebrow">Methodology</span><h2>Sources &amp; definitions</h2></div></div><div class="columns"><article class="panel"><h3>Interpretation boundaries</h3><ul><li>GDP shares are accounting ratios. Co-movement is descriptive. No panel identifies a causal effect. Compare periods before and after 2020 and check whether the pattern reverses.</li><li>BTOS covers recent business reports only. Survey changes in period 202622 complicate comparisons. Exposure, automation and displacement are distinct.</li><li>Output growth minus hours growth is a descriptive gap, not a causal AI estimate.</li><li>Real hourly compensation is inflation-adjusted; fiscal receipts are nominal.</li><li>Survey responses alone cannot establish whether automation caused a job change.</li><li>Comparisons use matching observations and exact year-over-year periods.</li></ul></article><article class="panel"><h3>Data provenance</h3><p id="provenance"></p><p>Source links, observation dates, upstream revision metadata and available history are published in the data download.</p><a href="./data/latest.json">Download current JSON ↗</a></article></div><article class="panel table-wrap"><label>Filter series <input type="search" id="sourceSearch" placeholder="Name, publisher or ID"></label><table><thead><tr><th>Series</th><th>Publisher</th><th>Frequency</th><th>Latest period</th><th>Value</th><th>Units</th><th>Source</th></tr></thead><tbody id="sources"></tbody></table></article></section>
+</main><footer><strong>ECONDELTA</strong><span>Independent research · not government statistics or policy advice.</span></footer></body></html>

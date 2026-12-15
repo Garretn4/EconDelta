@@ -6,6 +6,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"src"))
 import collect
 
 class Tests(unittest.TestCase):
+    def test_fred_error_redacts_query(self):
+        import io
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        error = HTTPError("https://api.stlouisfed.org/fred/series", 400, "Bad request", {},
+                          io.BytesIO(b"Invalid api_key: sensitive"))
+        with patch.object(collect, "urlopen", side_effect=error):
+            with self.assertRaises(RuntimeError) as caught:
+                collect.fetch_bytes(error.url, {"api_key": "sensitive"})
+        self.assertIn("check api_key", str(caught.exception))
+        self.assertNotIn("sensitive", str(caught.exception))
+
+
     def test_seed_metrics(self):
         m=collect.metrics(collect.read_json(collect.SEED)["series"])
         self.assertAlmostEqual(m["output_yoy"],2.597,places=2)

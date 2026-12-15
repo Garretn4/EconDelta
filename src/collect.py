@@ -38,7 +38,15 @@ def fetch_bytes(url, params=None):
                 return data
         except HTTPError as e:
             if e.code < 500 and e.code != 429:
-                raise RuntimeError(f"HTTP {e.code} from {url}") from None
+                reason = ""
+                if e.code == 400 and url.startswith("https://api.stlouisfed.org/"):
+                    # Only log known categories, never upstream text or the request query.
+                    message = e.read(4096).lower()
+                    for field in ("api_key", "realtime_start", "realtime_end", "series_id", "observation_start", "observation_end"):
+                        if field.encode() in message:
+                            reason = f" (check {field})"
+                            break
+                raise RuntimeError(f"HTTP {e.code} from {url}{reason}") from None
         except (OSError, TimeoutError):
             pass
         time.sleep(2 ** attempt)
@@ -480,7 +488,7 @@ def main():
     if args.seed:
         payload = read_json(SEED)
     else:
-        key = os.environ.get("FRED_API_KEY")
+        key = os.environ.get("FRED_API_KEY", "").strip()
         if not key:
             p.error("FRED_API_KEY is required for an automated update; use --seed for local preview.")
         series = [fetch_series(spec, key, args.as_of) for spec in read_json(CONFIG)]

@@ -2,6 +2,10 @@ name: Refresh and publish EconDelta
 on:
   workflow_dispatch:
     inputs:
+      offline:
+        description: Use the dated repository data instead of contacting providers
+        type: boolean
+        default: false
       publish:
         description: Publish to GitHub Pages after validation
         type: boolean
@@ -33,6 +37,7 @@ jobs:
           python src/collect.py --seed
           node tests/test_dashboard.js
       - name: Collect and validate
+        if: github.event_name == 'schedule' || !inputs.offline
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
@@ -40,7 +45,7 @@ jobs:
             echo "::error::Missing FRED_API_KEY. Retaining previous deployment."
             exit 1
           else
-            python src/collect.py
+            python src/collect.py --as-of "$(TZ=America/Chicago date +%F)"
           fi
       - name: Validate and package public files
         run: python -m src.release
